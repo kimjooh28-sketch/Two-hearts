@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10070c">
+  <title>TWO HEARTS — A Private Game for Two</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- SPLASH (logo + tap to start the music) -->
+  <div id="splashScreen" class="splash-screen" role="button" tabindex="0">
+    <img
+      src="logo.jpg"
+      alt="Eben Studios — Dream, Play, Explore"
+      class="splash-logo"
+    >
+    <p class="splash-tap">TAP ANYWHERE TO BEGIN ♥</p>
+    <p class="splash-note">BEST WITH SOUND ON · SAUTI ZIWASHWE</p>
+  </div>
+
+  <!-- MUSIC ON / OFF -->
+  <button id="musicToggle" type="button" aria-label="Music on or off">🔊</button>
+
+  <!-- BACKGROUND PARTICLES -->
+  <div class="particles" id="particles"></div>
+
+  <!-- WELCOME SCREEN -->
+  <main class="welcome-screen" id="welcomeScreen">
+
+    <div class="heart">♥</div>
+
+    <p class="top-label">A PRIVATE GAME FOR TWO</p>
+
+    <h1>TWO HEARTS</h1>
+
+    <p class="subtitle">
+      Some secrets deserve two players.
+    </p>
+
+    <div class="divider"></div>
+
+    <button id="createRoom">
+      CREATE ROOM
+    </button>
+
+    <div class="join-section">
+
+      <input
+        type="text"
+        id="roomCode"
+        placeholder="ENTER ROOM CODE"
+        maxlength="6"
+        autocomplete="off"
+      >
+
+      <button id="joinRoom">
+        JOIN ROOM
+      </button>
+
+    </div>
+
+    <button id="resumeRoom" class="resume-button" style="display:none;"></button>
+
+    <p class="footer">
+      TWO PLAYERS. ONE STORY.
+    </p>
+
+  </main>
+
+
+  <!-- LOBBY SCREEN -->
+  <main
+    class="welcome-screen"
+    id="lobbyScreen"
+    style="display:none;"
+  >
+
+    <div class="heart">♥</div>
+
+    <p class="top-label">
+      YOUR PRIVATE SPACE
+    </p>
+
+    <h1>THE LOBBY</h1>
+
+    <p class="subtitle">
+      Two hearts. One story.
+    </p>
+
+    <div class="divider"></div>
+
+    <p id="playerOne">
+      ♥ PLAYER 1 — CONNECTED
+    </p>
+
+    <br>
+
+    <p id="playerTwo">
+      ♡ WAITING FOR PLAYER 2...
+    </p>
+
+    <p id="lobbyStatus">
+      Waiting for your partner...
+    </p>
+
+    <button id="leaveRoomButton" class="leave-button">
+      LEAVE ROOM
+    </button>
+
+    <p class="footer">
+      TWO HEARTS
+    </p>
+
+  </main>
+
+
+  <!-- GAME SCREEN -->
+  <main
+    class="welcome-screen game-screen"
+    id="gameScreen"
+    style="display:none;"
+  >
+
+    <div class="game-heart">♥</div>
+
+    <p class="top-label">
+      YOUR STORY BEGINS
+    </p>
+
+    <h1 id="roundTitle">
+      ROUND ONE
+    </h1>
+
+    <p class="subtitle" id="roundSubtitle">
+      HOW WELL DO YOU KNOW ME?
+    </p>
+
+
+    <p id="connectionNote" style="display:none;">
+      PARTNER DISCONNECTED — waiting for them to come back...
+    </p>
+
+    <!-- GAME PROGRESS -->
+    <div class="game-progress">
+      <div id="progressBar"></div>
+    </div>
+
+    <p class="question-number" id="questionNumber">
+      QUESTION 01 / 10
+    </p>
+
+
+    <!-- QUESTION CARD -->
+    <section class="question-card">
+
+      <p class="question-label">
+        A QUESTION FOR TWO HEARTS
+      </p>
+
+      <h2 id="questionEnglish">
+        What makes me smile?
+      </h2>
+
+      <p id="questionSwahili">
+        Nini hunifanya nitabasamu?
+      </p>
+
+
+    </section>
+
+
+    <!-- TEXT ANSWER -->
+    <textarea
+      id="answerInput"
+      placeholder="Write your answer here, or record your voice below..."
+      rows="4"
+      maxlength="1000"
+    ></textarea>
+
+
+    <!-- VOICE ANSWER -->
+    <div id="voiceBox">
+
+      <p class="voice-or">— OR · AU —</p>
+
+      <button type="button" id="recordVoice" class="voice-button">
+        🎤 RECORD VOICE ANSWER
+      </button>
+
+      <p id="recordInfo">Up to 30 seconds · Hadi sekunde 30</p>
+
+      <audio id="voicePreview" controls style="display:none;"></audio>
+
+      <button type="button" id="removeVoice" class="voice-remove" style="display:none;">
+        ✕ REMOVE VOICE
+      </button>
+
+    </div>
+
+
+    <!-- CHOICE ANSWERS -->
+    <div
+      id="choiceOptions"
+      style="display:none;"
+    >
+
+      <p class="choice-label">
+        CHOOSE ONE
+      </p>
+
+      <button
+        type="button"
+        class="choice-button"
+        id="choiceOne"
+      ></button>
+
+      <button
+        type="button"
+        class="choice-button"
+        id="choiceTwo"
+      ></button>
+
+    </div>
+
+
+    <!-- SUBMIT ANSWER -->
+    <button id="submitAnswer">
+      SUBMIT ANSWER
+    </button>
+
+
+    <!-- ANSWER STATUS -->
+    <p id="answerStatus">
+      Your answer will remain private until both players submit.
+    </p>
+
+
+    <!-- ANSWER REVEAL -->
+    <section
+      id="answerReveal"
+      style="display:none;"
+    >
+
+      <div class="reveal-heading">
+
+        <p class="top-label">
+          THE MOMENT OF TRUTH
+        </p>
+
+        <h2>YOUR ANSWERS</h2>
+
+        <p class="subtitle">
+          Two hearts. Two honest answers.
+        </p>
+
+      </div>
+
+
+      <!-- PLAYER ONE -->
+      <div class="answer-card player-one-answer">
+
+        <div class="answer-card-top">
+
+          <span class="answer-heart">♥</span>
+
+          <p>PLAYER 1</p>
+
+        </div>
+
+        <div class="answer-divider"></div>
+
+        <p id="playerOneAnswer">
+          Waiting for answer...
+        </p>
+
+        <div id="playerOneAudio" class="answer-audio"></div>
+
+      </div>
+
+
+      <!-- PLAYER TWO -->
+      <div class="answer-card player-two-answer">
+
+        <div class="answer-card-top">
+
+          <span class="answer-heart">♥</span>
+
+          <p>PLAYER 2</p>
+
+        </div>
+
+        <div class="answer-divider"></div>
+
+        <p id="playerTwoAnswer">
+          Waiting for answer...
+        </p>
+
+        <div id="playerTwoAudio" class="answer-audio"></div>
+
+      </div>
+
+
+      <div class="reveal-footer">
+
+        <span>♥</span>
+
+        <p>BOTH HEARTS HAVE SPOKEN</p>
+
+        <span>♥</span>
+
+      </div>
+
+    </section>
+
+
+    <!-- FINAL MOMENT -->
+    <section
+      id="finalMoment"
+      style="display:none;"
+    >
+
+      <div class="final-heart-animation">
+        <span class="final-heart left-heart">♥</span>
+        <span class="final-heart right-heart">♥</span>
+      </div>
+
+      <p class="top-label">
+        THE FINAL MOMENT
+      </p>
+
+      <h2>ONE LAST THING...</h2>
+
+      <p class="final-message">
+        Every question brought you closer to a story
+        only the two of you could create.
+      </p>
+
+      <p class="final-message-swahili">
+        Kila swali limewaleta karibu zaidi na simulizi
+        ambalo nyinyi wawili pekee mnaweza kulitengeneza.
+      </p>
+
+      <div class="final-divider"></div>
+
+      <h2 class="final-title">
+        TWO HEARTS
+      </h2>
+
+      <p class="final-thankyou">
+        THANK YOU FOR SHARING THIS MOMENT.
+      </p>
+
+      <p class="final-thankyou-swahili">
+        ASANTENI KWA KUSHIRIKI WAKATI HUU.
+      </p>
+
+      <div class="final-signature">
+        ♥ &nbsp; TWO PLAYERS. ONE STORY. &nbsp; ♥
+      </div>
+
+    </section>
+
+
+    <button id="leaveGameButton" class="leave-button">
+      LEAVE ROOM
+    </button>
+
+    <p class="footer">
+      TWO HEARTS · ONE STORY
+    </p>
+
+  </main>
+
+
+  <!-- JAVASCRIPT -->
+  <script type="module" src="script.js"></script>
+
+</body>
+</html>
